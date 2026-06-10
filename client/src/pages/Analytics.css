@@ -1,0 +1,20 @@
+.analytics-page { }
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.ana-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+.ana-card.full { grid-column: 1 / -1; }
+.card-header { margin-bottom: 14px; }
+.card-header h3 {
+  font-size: 13px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+@media (max-width: 900px) { .analytics-grid { grid-template-columns: 1fr; } .ana-card.full { grid-column: 1; } }

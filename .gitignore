@@ -3,9 +3,4 @@ node_modules/
 build/
 .DS_Store
 *.log
-README.md
-src/
-client/node_modules/
-client/build/
-server/node_modules/
-server/build/
+

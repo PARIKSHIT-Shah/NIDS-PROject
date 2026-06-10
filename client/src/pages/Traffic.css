@@ -1,0 +1,46 @@
+.traffic-page { display: flex; flex-direction: column; gap: 16px; }
+
+.traffic-summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.traffic-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px 20px;
+  cursor: pointer; transition: all 0.15s; text-align: left;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.traffic-card:hover, .traffic-card.active { border-color: var(--c, var(--border-glow)); background: rgba(0,212,255,0.04); }
+.tc-val   { font-family: var(--font-disp); font-size: 28px; font-weight: 700; line-height: 1; }
+.tc-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.live-feed-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px; overflow: hidden;
+}
+.lf-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.lf-header h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); }
+.live-badge-sm { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; color: var(--green); font-family: var(--font-mono); }
+.lf-scroll { display: flex; flex-direction: column; gap: 4px; max-height: 200px; overflow-y: auto; }
+.lf-row { display: flex; align-items: center; gap: 12px; padding: 7px 10px; background: rgba(255,255,255,0.02); border-radius: 4px; }
+.animate-in { animation: slideIn 0.3s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+
+.traffic-table-wrap {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.tt-header {
+  display: grid; grid-template-columns: 100px 130px 130px 90px 60px 90px 80px 100px 90px;
+  padding: 10px 16px; background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.tt-body { max-height: 400px; overflow-y: auto; }
+.tt-row {
+  display: grid; grid-template-columns: 100px 130px 130px 90px 60px 90px 80px 100px 90px;
+  padding: 8px 16px; border-bottom: 1px solid rgba(255,255,255,0.03);
+  align-items: center; font-size: 13px; transition: background 0.12s;
+}
+.tt-row:hover { background: var(--bg-hover); }
+.mono { font-family: var(--font-mono); }
+.sm   { font-size: 12px; }
+.cyan { color: var(--cyan); }
+.muted{ color: var(--text-muted); }
