@@ -13,23 +13,26 @@ const { startTrafficSimulator } = require('./middleware/trafficSimulator');
 const app = express();
 const server = http.createServer(app);
 
+// Allowed frontends: local dev, your Vercel site, and any Vercel preview URLs of it
 const allowedOrigins = [
   'http://localhost:3000',
+  'https://nids-pr-oject.vercel.app',
   'https://nids-project.vercel.app',
-  'https://nids-project-git-main-parikshit-shahs-projects.vercel.app',
-  'https://nids-project-avg7gmero-parikshit-shahs-projects.vercel.app'
+  /^https:\/\/nids-pr-oject.*\.vercel\.app$/,
+  /^https:\/\/nids-project.*\.vercel\.app$/,
 ];
+if (process.env.FRONTEND_URL) allowedOrigins.push(process.env.FRONTEND_URL);
 
 const io = new Server(server, {
   cors: {
     origin: allowedOrigins,
-    methods: ['GET', 'POST']
-  }
+    methods: ['GET', 'POST'],
+  },
 });
 
 app.use(cors({
   origin: allowedOrigins,
-  methods: ['GET', 'POST', 'PATCH', 'DELETE']
+  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
 }));
 
 app.use(express.json());
@@ -61,6 +64,6 @@ io.on('connection', (socket) => {
 });
 
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => console.log(`NIDS Server running on port ${PORT}`));
+server.listen(PORT, '0.0.0.0', () => console.log(`NIDS Server running on port ${PORT}`));
 
 module.exports = { io };

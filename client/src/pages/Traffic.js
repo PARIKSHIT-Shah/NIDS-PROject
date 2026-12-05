@@ -23,12 +23,12 @@ export default function Traffic() {
       {/* Summary Cards */}
       <div className="traffic-summary">
         {[
-          { key: 'all',        label: 'Total Packets', color: 'var(--cyan)' },
-          { key: 'normal',     label: 'Normal',        color: 'var(--green)' },
-          { key: 'suspicious', label: 'Suspicious',    color: 'var(--yellow)' },
-          { key: 'blocked',    label: 'Blocked',       color: 'var(--red)' },
+          { key: 'all', label: 'Total Packets', color: 'var(--cyan)' },
+          { key: 'normal', label: 'Normal', color: 'var(--green)' },
+          { key: 'suspicious', label: 'Suspicious', color: 'var(--yellow)' },
+          { key: 'blocked', label: 'Blocked', color: 'var(--red)' },
         ].map(s => (
-          <button key={s.key} className={`traffic-card ${statusFilter === s.key ? 'active' : ''}`} onClick={() => setStatusFilter(s.key)} style={{'--c': s.color}}>
+          <button key={s.key} className={`traffic-card ${statusFilter === s.key ? 'active' : ''}`} onClick={() => setStatusFilter(s.key)} style={{ '--c': s.color }}>
             <div className="tc-val" style={{ color: s.color }}>{counts[s.key]}</div>
             <div className="tc-label">{s.label}</div>
           </button>
@@ -52,7 +52,7 @@ export default function Traffic() {
               <span style={{ color: 'var(--text-muted)' }}>→</span>
               <span className="mono sm">{t.destIP}</span>
               <span className="mono sm" style={{ color: 'var(--cyan)' }}>{t.protocol}:{t.port}</span>
-              <span className="mono sm" style={{ color: 'var(--text-muted)', marginLeft: 'auto' }}>{t.bytes.toLocaleString()}B</span>
+              <span className="mono sm" style={{ color: 'var(--text-muted)', marginLeft: 'auto' }}>{(t.bytes || 0).toLocaleString()}B</span>
             </div>
           ))}
         </div>
@@ -73,7 +73,7 @@ export default function Traffic() {
               <span className="mono sm">{t.destIP}</span>
               <span className="mono sm cyan">{t.protocol}</span>
               <span className="mono sm">{t.port}</span>
-              <span className="mono sm">{t.bytes?.toLocaleString()}</span>
+              <span className="mono sm">{(t.bytes || 0).toLocaleString()}</span>
               <span className="mono sm">{t.packets}</span>
               <span className="sm muted">{t.country}</span>
               <span className="mono sm muted">{new Date(t.timestamp).toLocaleTimeString()}</span>
